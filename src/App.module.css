@@ -1,0 +1,15 @@
+body {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.startover {
+  border-radius: 8px;
+  padding: 10px 30px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #8fc7ff;
+  }
+}

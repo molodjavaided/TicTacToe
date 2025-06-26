@@ -12,9 +12,8 @@
 .cell {
   background-color: #fff6f6;
   cursor: pointer;
-}
-
-.cell:hover {
-  background-color: #8fc7ff;
-  transition: 0.5s;
+  &:hover {
+    background-color: #8fc7ff;
+    transition: 0.5s;
+  }
 }
