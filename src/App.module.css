@@ -2,6 +2,9 @@ body {
   max-width: 1280px;
   margin: 0 auto;
   text-align: center;
+  align-content: center;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
 .startover {

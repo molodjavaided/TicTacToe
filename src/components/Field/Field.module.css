@@ -12,8 +12,13 @@
 .cell {
   background-color: #fff6f6;
   cursor: pointer;
+
   &:hover {
     background-color: #8fc7ff;
     transition: 0.5s;
   }
+}
+
+.winCell {
+  background-color: #fe5252;
 }
