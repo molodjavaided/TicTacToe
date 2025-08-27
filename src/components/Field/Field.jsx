@@ -1,37 +1,30 @@
-import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import style from "./Field.module.css";
-import { store } from "../../store";
 import { motionClick } from "../../actions";
 
 export default function Field() {
-  const [state, setState] = useState(store.getState());
-
-  useEffect(() => {
-    const unsubscribe = store.subscribe(() => setState(store.getState()));
-    return () => unsubscribe();
-  }, []);
+  const { field, winCombo, isGameEnded } = useSelector((state) => state);
+  const dispatch = useDispatch();
 
   const handleClick = (index) => {
-    store.dispatch(motionClick(index));
+    if (!field[index] && !isGameEnded) dispatch(motionClick(index));
   };
 
   return (
-    <>
-      <div className={style.field}>
-        {state.field.map((cell, index) => {
-          const isWinCell = state.winCombo && state.winCombo.includes(index);
-          const cellStyles = `${style.cell} ${isWinCell ? style.winCell : ""}`;
-          return (
-            <button
-              className={cellStyles}
-              onClick={() => !cell && handleClick(index)}
-              key={index}
-            >
-              {cell}
-            </button>
-          );
-        })}
-      </div>
-    </>
+    <div className={style.field}>
+      {field.map((cell, index) => {
+        const isWinCell = winCombo && winCombo.includes(index);
+        const cellStyles = `${style.cell} ${isWinCell ? style.winCell : ""}`;
+        return (
+          <button
+            className={cellStyles}
+            onClick={() => !cell && handleClick(index)}
+            key={index}
+          >
+            {cell}
+          </button>
+        );
+      })}
+    </div>
   );
 }

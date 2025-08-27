@@ -1,5 +1,5 @@
 export const initialState = {
-    currentPlayer:"X",
+    currentPlayer: "X",
     isGameEnded: false,
     isDraw: false,
     field: ["", "", "", "", "", "", "", "", ""],

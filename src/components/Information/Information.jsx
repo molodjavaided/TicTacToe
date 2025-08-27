@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
-import { store } from "../../store";
+import { useSelector } from "react-redux";
 
 export default function Information() {
-  const [state, setState] = useState(store.getState());
-
-  useEffect(() => {
-    const unsubscribe = store.subscribe(() => setState(store.getState()));
-    return () => unsubscribe();
-  }, []);
+  const { isDraw, win, isGameEnded, currentPlayer } = useSelector(
+    (state) => state
+  );
 
   const infoText = () => {
-    if (state.isDraw) return "Ничья";
-    if (state.isGameEnded && state.win) return `Победа: ${state.win}`;
-    return `Ходит: ${state.currentPlayer}`;
+    if (isDraw) return "Ничья";
+    if (isGameEnded && win) return `Победа: ${win}`;
+    return `Ходит: ${currentPlayer}`;
   };
 
   return <div>{infoText()}</div>;

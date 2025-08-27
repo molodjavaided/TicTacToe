@@ -2,10 +2,11 @@ import { restartGame } from "./actions";
 import style from "./App.module.css";
 import Field from "./components/Field/Field";
 import Information from "./components/Information/Information";
-import { store } from "./store";
+import { useDispatch } from "react-redux";
 
 function App() {
-  const startOver = () => store.dispatch(restartGame());
+  const dispatch = useDispatch();
+  const startOver = () => dispatch(restartGame());
 
   return (
     <>
